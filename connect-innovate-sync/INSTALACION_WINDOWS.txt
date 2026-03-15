@@ -1,0 +1,343 @@
+================================================================================
+  INSTALACIÓN EN WINDOWS - MIGRACIÓN A MYSQL
+  Proyecto: Matchmaking System
+================================================================================
+
+📋 REQUISITOS PREVIOS
+================================================================================
+1. XAMPP para Windows instalado
+   Descarga: https://www.apachefriends.org/download.html
+   Instala en: C:\xampp (ruta por defecto)
+
+2. Node.js instalado
+   Descarga: https://nodejs.org/
+
+3. Tu proyecto descargado/clonado
+
+
+🚀 PASO 1: INSTALAR Y CONFIGURAR XAMPP
+================================================================================
+
+1.1 Instalar XAMPP
+   - Descarga XAMPP desde https://www.apachefriends.org/
+   - Ejecuta el instalador
+   - Instala en C:\xampp (ruta recomendada)
+   - Durante la instalación, asegúrate de seleccionar:
+     ✓ Apache
+     ✓ MySQL
+     ✓ PHP
+     ✓ phpMyAdmin
+
+1.2 Iniciar XAMPP
+   - Abre "XAMPP Control Panel" (busca en el menú inicio)
+   - Haz clic en "Start" junto a Apache
+   - Haz clic en "Start" junto a MySQL
+   - Ambos deben aparecer con fondo verde
+
+1.3 Verificar que funciona
+   - Abre tu navegador
+   - Ve a: http://localhost
+   - Deberías ver la página de bienvenida de XAMPP
+
+
+📁 PASO 2: COPIAR ARCHIVOS PHP A XAMPP
+================================================================================
+
+2.1 Ubicar la carpeta php-api en tu proyecto
+   - Abre el explorador de archivos
+   - Ve a la carpeta de tu proyecto
+   - Busca la carpeta llamada "php-api"
+
+2.2 Copiar a XAMPP
+   - Copia la carpeta completa "php-api"
+   - Ve a: C:\xampp\htdocs\
+   - Pega la carpeta ahí
+   - Renombra la carpeta de "php-api" a "matchmaking-api"
+
+2.3 Verificar la estructura
+   La ruta debe quedar así:
+   
+   C:\xampp\htdocs\matchmaking-api\
+   ├── config.php
+   ├── database.sql
+   ├── test.php
+   ├── .htaccess
+   └── api\
+       ├── auth.php
+       ├── users.php
+       ├── researchers.php
+       ├── companies.php
+       ├── challenges.php
+       ├── matches.php
+       └── messages.php
+
+
+🗄️ PASO 3: CREAR LA BASE DE DATOS
+================================================================================
+
+3.1 Abrir phpMyAdmin
+   - Abre tu navegador
+   - Ve a: http://localhost/phpmyadmin
+   - Deberías ver la interfaz de phpMyAdmin
+
+3.2 Ejecutar el script SQL
+   - En phpMyAdmin, haz clic en la pestaña "SQL" (arriba)
+   - Abre el archivo: C:\xampp\htdocs\matchmaking-api\database.sql
+   - Puedes abrirlo con el Bloc de notas
+   - Copia TODO el contenido del archivo
+   - Pégalo en el editor SQL de phpMyAdmin
+   - Haz clic en el botón "Continuar" o "Go" (abajo a la derecha)
+
+3.3 Verificar que se creó
+   - En el panel izquierdo de phpMyAdmin deberías ver: matchmaking_db
+   - Haz clic en matchmaking_db
+   - Deberías ver 6 tablas:
+     ✓ users
+     ✓ researcher_profiles
+     ✓ company_profiles
+     ✓ challenges
+     ✓ matches
+     ✓ chat_messages
+
+3.4 Verificar el usuario admin
+   - Haz clic en la tabla "users"
+   - Haz clic en "Examinar" o "Browse"
+   - Deberías ver un usuario: admin@matchmaking.com
+
+
+⚙️ PASO 4: VERIFICAR CONFIGURACIÓN DE PHP
+================================================================================
+
+4.1 El archivo config.php ya está configurado con los valores por defecto:
+   
+   Host: localhost
+   Usuario: root
+   Contraseña: (vacía)
+   Base de datos: matchmaking_db
+
+4.2 Si cambiaste la contraseña de MySQL en XAMPP:
+   - Abre: C:\xampp\htdocs\matchmaking-api\config.php
+   - Busca estas líneas:
+     
+     define('DB_HOST', 'localhost');
+     define('DB_USER', 'root');
+     define('DB_PASS', '');              ← Pon tu contraseña aquí
+     define('DB_NAME', 'matchmaking_db');
+   
+   - Guarda el archivo
+
+
+🧪 PASO 5: PROBAR QUE LA API FUNCIONA
+================================================================================
+
+5.1 Test básico
+   - Abre tu navegador
+   - Ve a: http://localhost/matchmaking-api/test.php
+   - Deberías ver algo como:
+     
+     {
+       "status": "ok",
+       "message": "API is working!",
+       "php_version": "8.x.x",
+       ...
+     }
+
+5.2 Test de autenticación
+   - Ve a: http://localhost/matchmaking-api/api/auth.php?action=current
+   - Deberías ver:
+     
+     {"user":null}
+
+5.3 Si ves estos mensajes JSON, ¡la API funciona correctamente! ✅
+
+
+💻 PASO 6: CONFIGURAR Y EJECUTAR LA APLICACIÓN REACT
+================================================================================
+
+6.1 Abrir terminal en tu proyecto
+   - Abre la carpeta de tu proyecto
+   - Haz clic derecho en un espacio vacío
+   - Selecciona "Abrir en Terminal" o "Git Bash Here"
+   - O abre CMD/PowerShell y navega a tu proyecto:
+     cd C:\ruta\a\tu\proyecto
+
+6.2 Instalar dependencias (solo la primera vez)
+   npm install
+
+6.3 Iniciar el servidor de desarrollo
+   npm run dev
+
+6.4 Abrir la aplicación
+   - El comando anterior mostrará una URL, algo como:
+     Local: http://localhost:8080/
+   - Abre esa URL en tu navegador
+
+
+🔑 PASO 7: HACER LOGIN
+================================================================================
+
+7.1 Credenciales del administrador
+   Email: admin@matchmaking.com
+   Password: admin123
+
+7.2 Probar el login
+   - En la aplicación, ve a la página de Login
+   - Ingresa las credenciales del admin
+   - Deberías poder acceder al dashboard
+
+
+✅ VERIFICACIÓN FINAL
+================================================================================
+
+Si todo está bien, deberías poder:
+
+✓ Ver XAMPP Control Panel con Apache y MySQL en verde
+✓ Abrir http://localhost/phpmyadmin y ver la base de datos matchmaking_db
+✓ Abrir http://localhost/matchmaking-api/test.php y ver JSON
+✓ Abrir tu aplicación React (http://localhost:8080 o el puerto que indique)
+✓ Hacer login con admin@matchmaking.com / admin123
+✓ Navegar por la aplicación sin errores
+
+
+🔧 SOLUCIÓN DE PROBLEMAS COMUNES
+================================================================================
+
+PROBLEMA: "Apache no inicia en XAMPP"
+SOLUCIÓN:
+  - El puerto 80 está ocupado (probablemente por Skype o IIS)
+  - Opción 1: Cierra Skype o el programa que usa el puerto 80
+  - Opción 2: Cambia el puerto de Apache:
+    1. En XAMPP Control Panel, haz clic en "Config" junto a Apache
+    2. Selecciona "httpd.conf"
+    3. Busca "Listen 80" y cámbialo a "Listen 8080"
+    4. Busca "ServerName localhost:80" y cámbialo a "ServerName localhost:8080"
+    5. Guarda y reinicia Apache
+    6. Ahora usa: http://localhost:8080/matchmaking-api/test.php
+
+PROBLEMA: "MySQL no inicia en XAMPP"
+SOLUCIÓN:
+  - El puerto 3306 está ocupado
+  - Opción 1: Detén otros servicios de MySQL
+  - Opción 2: En XAMPP Control Panel, haz clic en "Config" junto a MySQL
+    y cambia el puerto en my.ini
+
+PROBLEMA: "Cannot connect to database"
+SOLUCIÓN:
+  - Verifica que MySQL esté corriendo en XAMPP (fondo verde)
+  - Verifica las credenciales en config.php
+  - Asegúrate de que la base de datos matchmaking_db existe en phpMyAdmin
+
+PROBLEMA: "CORS error" en la consola del navegador
+SOLUCIÓN:
+  - Esto ya está solucionado con el proxy de Vite
+  - Asegúrate de que vite.config.ts tiene la configuración del proxy
+  - Reinicia el servidor de desarrollo (Ctrl+C y luego npm run dev)
+
+PROBLEMA: "404 Not Found" al acceder a la API
+SOLUCIÓN:
+  - Verifica que la carpeta esté en C:\xampp\htdocs\matchmaking-api\
+  - Verifica que Apache esté corriendo
+  - Prueba acceder a http://localhost primero
+
+PROBLEMA: La aplicación React no inicia
+SOLUCIÓN:
+  - Elimina node_modules y package-lock.json
+  - Ejecuta: npm install
+  - Ejecuta: npm run dev
+
+PROBLEMA: "Port 8080 is already in use"
+SOLUCIÓN:
+  - Vite automáticamente usará otro puerto (8081, 8082, etc.)
+  - Usa la URL que muestre en la terminal
+
+
+📝 NOTAS IMPORTANTES
+================================================================================
+
+1. XAMPP debe estar corriendo siempre que uses la aplicación
+   - Apache: Para que funcione la API PHP
+   - MySQL: Para que funcione la base de datos
+
+2. Para detener XAMPP:
+   - Abre XAMPP Control Panel
+   - Haz clic en "Stop" junto a Apache y MySQL
+
+3. Para iniciar XAMPP automáticamente:
+   - En XAMPP Control Panel, marca las casillas junto a Apache y MySQL
+   - Esto los iniciará automáticamente cuando abras XAMPP
+
+4. Respaldo de la base de datos:
+   - Ve a phpMyAdmin
+   - Selecciona matchmaking_db
+   - Haz clic en "Exportar"
+   - Descarga el archivo SQL
+
+5. Esta configuración es para DESARROLLO LOCAL
+   - NO uses esto en producción sin implementar seguridad adicional
+   - Las contraseñas deberían estar hasheadas
+   - Deberías usar HTTPS
+   - Deberías usar autenticación JWT
+
+
+📂 ARCHIVOS DEL PROYECTO
+================================================================================
+
+FRONTEND (Tu proyecto React):
+  src/lib/db/mysqlService.ts       - Cliente HTTP para la API
+  src/lib/services/authService.ts  - Servicio de autenticación
+  src/lib/services/*.ts             - Otros servicios
+  vite.config.ts                    - Configuración del proxy
+
+BACKEND (En XAMPP):
+  C:\xampp\htdocs\matchmaking-api\
+    config.php                      - Configuración de MySQL
+    database.sql                    - Script para crear la BD
+    test.php                        - Archivo de prueba
+    api\
+      auth.php                      - Login, registro, etc.
+      users.php                     - Gestión de usuarios
+      researchers.php               - Perfiles de investigadores
+      companies.php                 - Perfiles de empresas
+      challenges.php                - Desafíos
+      matches.php                   - Algoritmo de matching
+      messages.php                  - Chat
+
+
+🎯 RESUMEN DE COMANDOS
+================================================================================
+
+INICIAR XAMPP:
+  - Abre "XAMPP Control Panel"
+  - Start Apache
+  - Start MySQL
+
+INICIAR LA APLICACIÓN:
+  cd C:\ruta\a\tu\proyecto
+  npm run dev
+
+ACCEDER A LA APLICACIÓN:
+  http://localhost:8080 (o el puerto que indique npm run dev)
+
+ACCEDER A PHPMYADMIN:
+  http://localhost/phpmyadmin
+
+PROBAR LA API:
+  http://localhost/matchmaking-api/test.php
+
+LOGIN:
+  Email: admin@matchmaking.com
+  Password: admin123
+
+
+🎉 ¡LISTO!
+================================================================================
+
+Si seguiste todos los pasos, tu aplicación debería estar funcionando
+correctamente con MySQL.
+
+Para cualquier problema, revisa la sección "SOLUCIÓN DE PROBLEMAS COMUNES"
+o abre la consola del navegador (F12) para ver errores específicos.
+
+¡Buena suerte con tu proyecto!
+
+================================================================================

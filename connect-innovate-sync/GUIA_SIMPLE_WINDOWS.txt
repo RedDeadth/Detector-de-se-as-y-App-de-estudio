@@ -1,0 +1,246 @@
+================================================================================
+  GUÍA ULTRA SIMPLE - WINDOWS
+  ¿Qué archivos necesito realmente?
+================================================================================
+
+🎯 RESPUESTA RÁPIDA
+================================================================================
+
+Para este proyecto específico, necesitas TODA la carpeta php-api porque:
+
+1. Tu proyecto originalmente usaba IndexedDB (base de datos del navegador)
+2. Tuve que crear una API REST completa para reemplazarlo
+3. Son 7 endpoints diferentes (auth, users, researchers, etc.)
+
+PERO si fuera un proyecto normal, solo necesitarías:
+- config.php (credenciales)
+- database.sql (tablas)
+- tus archivos PHP
+
+
+📁 ARCHIVOS NECESARIOS PARA ESTE PROYECTO
+================================================================================
+
+OBLIGATORIOS (Sin estos NO funciona):
+✅ php-api/config.php              - Conexión a MySQL
+✅ php-api/database.sql            - Crear tablas
+✅ php-api/api/auth.php            - Login y registro
+✅ php-api/api/users.php           - Listar usuarios
+✅ php-api/api/researchers.php     - Perfiles investigadores
+✅ php-api/api/companies.php       - Perfiles empresas
+✅ php-api/api/challenges.php      - Desafíos
+✅ php-api/api/matches.php         - Algoritmo matching
+✅ php-api/api/messages.php        - Chat
+
+OPCIONALES (Para pruebas y debugging):
+⚪ php-api/test.php                - Probar que la API funciona
+⚪ php-api/test-cors.html          - Probar CORS
+⚪ php-api/.htaccess               - Configuración Apache (ayuda con CORS)
+
+
+🔧 QUÉ HACER CON CADA ARCHIVO
+================================================================================
+
+1. config.php
+   ┌─────────────────────────────────────────────────────────────┐
+   │ ¿Qué hace?                                                  │
+   │ Conecta PHP con MySQL                                       │
+   │                                                             │
+   │ ¿Necesito modificarlo?                                      │
+   │ SÍ - Solo si cambiaste la contraseña de MySQL en XAMPP     │
+   │                                                             │
+   │ ¿Qué cambiar?                                               │
+   │ define('DB_PASS', '');  ← Pon tu contraseña aquí          │
+   │                                                             │
+   │ Valores por defecto de XAMPP:                              │
+   │ - Host: localhost                                           │
+   │ - Usuario: root                                             │
+   │ - Contraseña: (vacía)                                       │
+   │ - Base de datos: matchmaking_db                             │
+   └─────────────────────────────────────────────────────────────┘
+
+2. database.sql
+   ┌─────────────────────────────────────────────────────────────┐
+   │ ¿Qué hace?                                                  │
+   │ Crea la base de datos y las 6 tablas                        │
+   │                                                             │
+   │ ¿Necesito modificarlo?                                      │
+   │ NO - Úsalo tal cual                                         │
+   │                                                             │
+   │ ¿Cómo usarlo?                                               │
+   │ 1. Abre http://localhost/phpmyadmin                         │
+   │ 2. Clic en pestaña "SQL"                                    │
+   │ 3. Copia TODO el contenido de database.sql                  │
+   │ 4. Pégalo y clic en "Continuar"                             │
+   └─────────────────────────────────────────────────────────────┘
+
+3. Archivos en api/
+   ┌─────────────────────────────────────────────────────────────┐
+   │ ¿Qué hacen?                                                 │
+   │ Son los endpoints de tu API REST                            │
+   │                                                             │
+   │ ¿Necesito modificarlos?                                     │
+   │ NO - Funcionan tal cual                                     │
+   │                                                             │
+   │ ¿Qué hace cada uno?                                         │
+   │ - auth.php: Login, registro, logout                         │
+   │ - users.php: Listar usuarios, aprobar/rechazar             │
+   │ - researchers.php: CRUD perfiles investigadores            │
+   │ - companies.php: CRUD perfiles empresas                    │
+   │ - challenges.php: CRUD desafíos                            │
+   │ - matches.php: Algoritmo de matching                       │
+   │ - messages.php: Sistema de chat                            │
+   └─────────────────────────────────────────────────────────────┘
+
+
+📋 PASOS DE INSTALACIÓN (WINDOWS)
+================================================================================
+
+PASO 1: Copiar archivos
+   1. Abre el explorador de archivos
+   2. Ve a tu proyecto
+   3. Copia la carpeta "php-api" completa
+   4. Pégala en: C:\xampp\htdocs\
+   5. Renómbrala a "matchmaking-api"
+
+   Resultado:
+   C:\xampp\htdocs\matchmaking-api\
+   ├── config.php
+   ├── database.sql
+   └── api\
+       ├── auth.php
+       ├── users.php
+       └── ... (resto de archivos)
+
+PASO 2: Iniciar XAMPP
+   1. Abre "XAMPP Control Panel"
+   2. Clic en "Start" junto a Apache
+   3. Clic en "Start" junto a MySQL
+   4. Ambos deben estar en verde
+
+PASO 3: Crear base de datos
+   1. Abre navegador
+   2. Ve a: http://localhost/phpmyadmin
+   3. Clic en pestaña "SQL"
+   4. Abre: C:\xampp\htdocs\matchmaking-api\database.sql
+   5. Copia TODO el contenido
+   6. Pégalo en phpMyAdmin
+   7. Clic en "Continuar"
+
+PASO 4: Verificar que funciona
+   1. Abre navegador
+   2. Ve a: http://localhost/matchmaking-api/test.php
+   3. Deberías ver: {"status":"ok",...}
+
+PASO 5: Iniciar React
+   1. Abre terminal en tu proyecto
+   2. Ejecuta: npm install
+   3. Ejecuta: npm run dev
+   4. Abre: http://localhost:8080
+
+
+❓ PREGUNTAS FRECUENTES
+================================================================================
+
+P: ¿Por qué no es solo config.php como en otros proyectos?
+R: Porque tu proyecto usaba IndexedDB (base de datos del navegador).
+   Tuve que crear una API REST completa para reemplazarlo.
+   En un proyecto normal que ya use MySQL, sí sería solo config.php.
+
+P: ¿Puedo eliminar test.php y test-cors.html?
+R: Sí, son solo para pruebas. Pero déjalos hasta que todo funcione.
+
+P: ¿Necesito modificar los archivos PHP?
+R: NO. Solo config.php si cambiaste la contraseña de MySQL.
+
+P: ¿Qué pasa si cambio el nombre de la carpeta?
+R: Si en vez de "matchmaking-api" usas otro nombre, debes actualizar:
+   - src/lib/db/mysqlService.ts
+   - Cambiar la URL de la API
+
+P: ¿Funciona en hosting real?
+R: Sí, pero necesitas implementar seguridad (ver GUIA_PRODUCCION.md)
+
+P: ¿Por qué hay tantos archivos en src/lib/services/?
+R: Porque reemplacé IndexedDB con llamadas HTTP.
+   Cada servicio (authService, researcherService, etc.) hace peticiones
+   a la API PHP en vez de guardar en el navegador.
+
+
+🔍 COMPARACIÓN: PROYECTO NORMAL VS ESTE
+================================================================================
+
+PROYECTO NORMAL (que ya usa MySQL desde el inicio):
+   proyecto/
+   ├── config.php          ← Solo esto
+   ├── database.sql        ← Y esto
+   └── api.php             ← Y esto
+
+   Pasos:
+   1. Editar config.php con credenciales
+   2. Importar database.sql
+   3. ¡Listo!
+
+ESTE PROYECTO (migrado de IndexedDB a MySQL):
+   proyecto/
+   ├── php-api/            ← Toda esta carpeta
+   │   ├── config.php
+   │   ├── database.sql
+   │   └── api/            ← 7 archivos
+   └── src/
+       └── lib/
+           ├── db/
+           │   └── mysqlService.ts    ← Cliente HTTP
+           └── services/              ← 5 servicios
+
+   Pasos:
+   1. Copiar toda la carpeta php-api
+   2. Editar config.php (si es necesario)
+   3. Importar database.sql
+   4. Configurar proxy en vite.config.ts
+   5. Actualizar servicios en React
+
+   ¿Por qué más complejo?
+   - Originalmente usaba IndexedDB (navegador)
+   - Tuve que crear API REST completa
+   - Tuve que solucionar CORS
+   - Tuve que actualizar todos los servicios
+
+
+💡 RESUMEN EJECUTIVO
+================================================================================
+
+Para ESTE proyecto específico:
+
+✅ Necesitas TODA la carpeta php-api (11 archivos)
+✅ Solo modificas config.php si cambiaste contraseña de MySQL
+✅ Importas database.sql una sola vez
+✅ Los demás archivos NO se tocan
+
+Si fuera un proyecto normal:
+✅ Solo necesitarías 3 archivos (config.php, database.sql, api.php)
+
+La diferencia es porque este proyecto fue MIGRADO de IndexedDB a MySQL,
+no fue diseñado desde el inicio para usar MySQL.
+
+
+🎯 CHECKLIST RÁPIDO
+================================================================================
+
+Para que funcione en Windows:
+
+□ XAMPP instalado
+□ Apache corriendo (verde en XAMPP)
+□ MySQL corriendo (verde en XAMPP)
+□ Carpeta php-api copiada a C:\xampp\htdocs\matchmaking-api\
+□ database.sql importado en phpMyAdmin
+□ config.php con credenciales correctas (por defecto está bien)
+□ http://localhost/matchmaking-api/test.php muestra JSON
+□ npm install ejecutado en tu proyecto
+□ npm run dev ejecutado
+□ Aplicación abierta en http://localhost:8080
+
+
+================================================================================
+  FIN DE LA GUÍA
+================================================================================
