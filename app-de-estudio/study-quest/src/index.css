@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 200 80% 70%;
+    --foreground: 210 50% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 50% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 50% 15%;
+
+    --primary: 200 90% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 70% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 30% 90%;
+    --muted-foreground: 210 40% 30%;
+
+    --accent: 180 80% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 60% 50%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 200 40% 60%;
+    --input: 0 0% 100%;
+    --ring: 200 90% 50%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(200 90% 50%), hsl(180 80% 60%));
+    --gradient-dark: linear-gradient(135deg, hsl(200 80% 40%), hsl(200 70% 50%));
+    
+    --shadow-glow: 0 0 20px hsl(180 80% 60% / 0.5);
+    --shadow-card: 0 4px 12px hsl(200 90% 50% / 0.2);
+  }
+
+  .dark {
+    --background: 210 50% 10%;
+    --foreground: 0 0% 100%;
+
+    --card: 210 45% 15%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 210 45% 15%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 200 90% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 35% 20%;
+    --muted-foreground: 0 0% 90%;
+
+    --accent: 180 80% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 60% 50%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 210 40% 25%;
+    --input: 210 40% 20%;
+    --ring: 200 90% 50%;
+
+    --shadow-glow: 0 0 30px hsl(200 90% 50% / 0.4);
+    --shadow-card: 0 4px 12px hsl(0 0% 0% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animations for visual novel style speech bubbles */
+@keyframes unfold {
+  0% {
+    transform: translate(-50%, 0) scale(0.3) rotateX(-90deg);
+    opacity: 0;
+  }
+  50% {
+    transform: translate(-50%, 0) scale(1.05) rotateX(0deg);
+  }
+  100% {
+    transform: translate(-50%, 0) scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+}
+
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
